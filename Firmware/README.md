@@ -4,7 +4,7 @@ This repository contains firmware for the ACE: [PlatformIO](https://platformio.o
 
 ## Video card
 
-The ACE runs a PICO9918 PRO v2.0 (RP2354A) with AC6502-PICOVDP, and BIOS 2.x. RP2040 PICO9918 boards (v1.x) can't run AC6502-PICOVDP.
+The ACE runs a PICO9918 PRO v2.0 (RP2354A) with AC6502-PICOVDP, and BIOS 2.x. RP2040 PICO9918 boards (v1.x) can't run AC6502-PICOVDP. With its own firmware, an earlier pico9918 runs BIOS 1.x, and that firmware has to be v1.0.3 or newer, as the AC6502-VCS firmware README's [Video card](https://github.com/AC6502/AC6502-VCS/blob/main/Firmware/README.md#video-card) section says.
 
 1. **Fit the `MDE1` pin:** solder one 0.1″ header pin into the PRO's `MDE1` pad.
 2. **Optionally, back up the stock firmware** from BOOTSEL: `picotool save -a stock.bin`. To restore it later, `picotool load -v -x stock.bin`. The backup has been made on a PRO; the restore is picotool's ordinary load and hasn't been tried.
