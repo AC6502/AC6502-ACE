@@ -4,7 +4,8 @@ With an Alliance AS6C62256 in U7, the ACE's 32 KB RAM, and J1 at 2 MHz, the ACE 
 from that RAM wrong. This file says what the bench sessions of 2026-11-21 to 2026-11-28 found about it, what they ruled
 out, what they didn't show, and where the work stopped. The fault was first seen at 2 MHz on 2026-11-10, before any of
 this: [2MHZ.md](2MHZ.md). It ends with NT-A, the test of 2026-12-09, the paper review of 2026-12-12, which read every
-log again and gives one explanation with the tests that would confirm it, and the tests kept for later.
+log again and gives one explanation with the tests that would confirm it, a later result from the VCS at 1 MHz, and
+the tests kept for later.
 
 Each bench fact links to its session's log folder in `logs/`. The sessions themselves are in [LOG.md](LOG.md), which
 also lists the chips by date code and lot. The ACE is the ACE Board Rev 1.0 with the ACE RAM Patch Rev 1.1. For
@@ -26,6 +27,8 @@ builders, the parts lists now order the Hitachi HM62256LP-70 for U7 ([BOM.md](..
 - **The misses land on one byte value at a time, and the value moves** with the parts fitted, the supply and the edge
   on `/OE` ([the paper review](#the-paper-review-2026-12-12)). So counts from a test that reads only two values, as
   `step4d` does, can't rank anything. The CF card isn't needed, but with it the misses are 8 to 100 times as many.
+- **The VCS missed at 1 MHz, with no cart and no CF card** ([below](#the-vcs-at-1-mhz-2026-12-16)): its own Alliance
+  missed 153 and 127 times a run on the pointer `$F2` and `$F3`, and the Hitachi in the same build read clean.
 - **The cause isn't confirmed.** The review's explanation: the outputs' own switching makes the chip read its cells
   a second time, and a miss is a second read that doesn't finish. Its tests, none on an AC6502, haven't been run.
   The ACE runs the Hitachi on a 74HC00 (owner, 2026-11-28).
@@ -460,6 +463,24 @@ every value `$C0`–`$FE` back from `$3C`.
   straight after a `$00`, about a million times a run for each value. One such read missed between once in 570
   (1,845 in 1,048,576) and less than once in a million. Ordinary programs make that read rarely and seldom on the
   value that is missing, which fits the fault never having been seen in normal use.
+
+## The VCS at 1 MHz (2026-12-16)
+
+The three-board VCS (its own Main Board Rev 1.0, the Input Board and the Output Board on its ribbon, the Serial Card
+in J9; BIOS 1.8; no cart and no CF card), at 1 MHz, with the Alliance that was in its U2, date code not read
+(AC6502-VCS `Bench/LOG.md`, 2026-12-16, and its `logs/2026-12-16-threeboard/NOTES.md`):
+
+- **`romreads` missed 153 and 127 times,** only on pages `$F2` and `$F3`. Every wrong first read (78 and 68) is the
+  ROM byte from page `$F0` or `$F1`: the pointer's high byte, read from `$3C`, with D1 read as 0. The rest are a right
+  first read and a wrong second.
+- **The Hitachi, the one change, read 0 and 0,** and `ramwrites` completed with both chips. The A/B/A, the Alliance
+  back at 1 MHz, wasn't run.
+- **How it sits with the review:** both values have five or six bits set, and the wrong bit, D1, took the level of
+  D2 beside it. `$F2` has D0 clear, as the KIM's one `$F2` miss of 2026-11-10 did. The earlier misses at 1 MHz all had
+  the 1 MB cart in, and on the ACE a CF card too; this build had neither.
+
+At 2 MHz the same VCS broke with either board on its ribbon, with either chip. That is kept apart, in AC6502-VCS
+issue #4: there the reads checked were right, and a write also landed on the next address.
 
 ## Kept for later
 
