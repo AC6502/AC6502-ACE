@@ -28,7 +28,8 @@ builders, the parts lists now order the Hitachi HM62256LP-70 for U7 ([BOM.md](..
   on `/OE` ([the paper review](#the-paper-review-2026-12-12)). So counts from a test that reads only two values, as
   `step4d` does, can't rank anything. The CF card isn't needed, but with it the misses are 8 to 100 times as many.
 - **The VCS missed at 1 MHz, with no cart and no CF card** ([below](#the-vcs-at-1-mhz-2026-12-16)): its own Alliance
-  missed 153 and 127 times a run on the pointer `$F2` and `$F3`, and the Hitachi in the same build read clean.
+  missed 153 and 127 times a run on the pointer `$F2` and `$F3`, the Hitachi in the same build read clean, and the
+  Alliance back in missed 43 and 39 times, on `$F3`.
 - **The cause isn't confirmed.** The review's explanation: the outputs' own switching makes the chip read its cells
   a second time, and a miss is a second read that doesn't finish. Its tests, none on an AC6502, haven't been run.
   The ACE runs the Hitachi on a 74HC00 (owner, 2026-11-28).
@@ -473,8 +474,10 @@ in J9; BIOS 1.8; no cart and no CF card), at 1 MHz, with the Alliance that was i
 - **`romreads` missed 153 and 127 times,** only on pages `$F2` and `$F3`. Every wrong first read (78 and 68) is the
   ROM byte from page `$F0` or `$F1`: the pointer's high byte, read from `$3C`, with D1 read as 0. The rest are a right
   first read and a wrong second.
-- **The Hitachi, the one change, read 0 and 0,** and `ramwrites` completed with both chips. The A/B/A, the Alliance
-  back at 1 MHz, wasn't run.
+- **The Hitachi, the one change, read 0 and 0,** and `ramwrites` completed with both chips.
+- **The Alliance back in, the same day, missed 43 and 39 times,** all on `$F3`, none on `$F2`; every wrong first read
+  was page `$F1`'s byte, D1 as 0 again. The A/B/A is closed: the misses follow the Alliance, and the count and the
+  values moved between the two sittings.
 - **How it sits with the review:** both values have five or six bits set, and the wrong bit, D1, took the level of
   D2 beside it. `$F2` has D0 clear, as the KIM's one `$F2` miss of 2026-11-10 did. The earlier misses at 1 MHz all had
   the 1 MB cart in, and on the ACE a CF card too; this build had neither.
