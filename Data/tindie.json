@@ -1,3 +1,7 @@
 {
- "_about": "Stock on each board's Tindie listing, read from the listings as saved on 2026-10-23. REVISIONS.md shows it for the revisions on sale. Update it by hand from the listings."
+ "_about": "Stock of each revision on sale in the Tindie listing \"AC6502 ACE — All-in-one Computer Experience Boards\", as drafted on 2026-12-17: REVISIONS.md shows it. Update it by hand from the listing. The ACE SD Adapter's Bottom and Top are sold as a pair, one choice, so each shows the pair's stock. The two RAM patches come free with the ACE Board and aren't for sale.",
+ "ACE|ACE Board|1.0": "4",
+ "ACE|ACE CF Adapter|1.0": "4",
+ "ACE|ACE SD Adapter Bottom|1.1": "1",
+ "ACE|ACE SD Adapter Top|1.1": "1"
 }
