@@ -385,7 +385,7 @@
  "ACE|ACE CF Adapter|1.1|R2": "1k|R_0805_2012Metric",
  "ACE|ACE CF Adapter|1.1|J1": "pinheader-2x10-2.54-horizontal",
  "ACE|ACE CF Adapter|1.1|R1": "1k|R_0805_2012Metric",
- "ACE|ACE CF Adapter|1.1|J2": "Compact Flash|101DTAABR01",
+ "ACE|ACE CF Adapter|1.1|J2": "cf-socket-hoauc",
  "ACE|ACE CF Adapter|1.1|D1": "led-0805-red",
  "ACE|ACE CF Adapter|1.1|R4": "1k|R_0805_2012Metric",
  "ACE|ACE CF Adapter|1.1|R3": "1k|R_0805_2012Metric",

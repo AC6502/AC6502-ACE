@@ -866,7 +866,7 @@
 				)
 			)
 		)
-		(property "Digikey" "4827-101D-TAAB-R01-ND"
+		(property "Digikey" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
