@@ -18,19 +18,19 @@ Every revision of every board in this repository, and what is known about each. 
 
 **Holes** is how far the corner mounting holes sit from the board's edges. The standard is 6 mm, and 5 mm on the ACE Board, the ACE CF Adapter, the ACE SD Adapter and the Keyboard Helper. A dash means a card or cart, which has no corner holes.
 
-| Board | Rev | Status | Label | Order | Ordered | Made from | Tindie stock | Size (mm) | Holes | Top panel | Enclosure | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ACE Alliance RAM Patch | 1.0 | Made, not compared | **Tested** |  |  |  | — | 48.52×37.62 | — | — | — | JLCPCB order Y104, 2026-11-28 (PCBs only), made and built (owner, 2026-12-08); JLCPCB's copy of its files can't be downloaded, so it isn't compared |
-| ACE Board | 1.0 | Made, matches order | **Tested** | Y91 | 2026-05-13 | `AC6502-ACE 83b1b1a` | 4 | 335×250 | 5 mm | yes | — |  |
-| ACE Board | 1.1 | Drawn | **Proven design**: each change is a circuit already tested on a Rev 1.0: the ACE RAM Patch 1.1's bank-latch decode and the video card's `/INT` diode, both run on the bench, the ACIA's crystal jumpers, which ship open, and the GPIO Card's interrupt diode and jumper at the VIA, shipped bridged. The audio jack's pins are put right, `SOB` is tied high, the pull-ups are 10k, and the tracks are rerouted, with the decode check passing. The DS1501 option at U18, with its crystal `Y2`, is untested, and so are the 10k pull-ups on the PS/2 lines, a textbook circuit |  |  |  | — | 335×250 | 5 mm | yes | — |  |
-| ACE CF Adapter | 1.0 | Made, matches order | **Tested** | Y89 | 2026-05-10 | `AC6502-ACE ef6370e` | 4 | 75×50 | 5 mm | yes | — |  |
-| ACE CF Adapter | 1.1 | Drawn | **Proven design**: the same circuit as the tested Rev 1.0, renumbered and in surface-mount parts for JLCPCB assembly. The new LCSC socket fits the same footprint, but no board has been built with it yet |  |  |  | — | 75×50 | 5 mm | yes | — |  |
-| ACE RAM Patch | 1.0 | Made, matches order | **Tested**: built and tested: its decode is wrong, and Rev 1.1 replaces it | Y94 | 2026-06-21 | `728f593` | — | 46×22 | — | — | — |  |
-| ACE RAM Patch | 1.1 | Made, matches order | **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03 | Y99 | 2026-09-24 | `a216b17` | — | 92.5×13 | — | — | — |  |
-| ACE SD Adapter Bottom | 1.1 | Made, matches order | **Tested** | Y105 | 2026-11-28 | `2cded2b` | 1 | 75×50 | 5 mm | — | — |  |
-| ACE SD Adapter Top | 1.1 | Made, matches order | **Tested** | Y106 | 2026-11-28 | `2cded2b` | 1 | 75×50 | 5 mm | — | — | U5 was turned to 270° in JLCPCB's placement review of order Y106 |
+| Board | Rev | Status | Label | Order | Ordered | Made from | Size (mm) | Holes | Top panel | Enclosure | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ACE Alliance RAM Patch | 1.0 | Made, not compared | **Tested** |  |  |  | 48.52×37.62 | — | — | — | JLCPCB order Y104, 2026-11-28 (PCBs only), made and built (owner, 2026-12-08); JLCPCB's copy of its files can't be downloaded, so it isn't compared |
+| ACE Board | 1.0 | Made, matches order | **Tested** | Y91 | 2026-05-13 | `AC6502-ACE 83b1b1a` | 335×250 | 5 mm | yes | — |  |
+| ACE Board | 1.1 | Drawn | **Proven design**: each change is a circuit already tested on a Rev 1.0: the ACE RAM Patch 1.1's bank-latch decode and the video card's `/INT` diode, both run on the bench, the ACIA's crystal jumpers, which ship open, and the GPIO Card's interrupt diode and jumper at the VIA, shipped bridged. The audio jack's pins are put right, `SOB` is tied high, the pull-ups are 10k, and the tracks are rerouted, with the decode check passing. The DS1501 option at U18, with its crystal `Y2`, is untested, and so are the 10k pull-ups on the PS/2 lines, a textbook circuit |  |  |  | 335×250 | 5 mm | yes | — |  |
+| ACE CF Adapter | 1.0 | Made, matches order | **Tested** | Y89 | 2026-05-10 | `AC6502-ACE ef6370e` | 75×50 | 5 mm | yes | — |  |
+| ACE CF Adapter | 1.1 | Drawn | **Proven design**: the same circuit as the tested Rev 1.0, renumbered and in surface-mount parts for JLCPCB assembly. The new LCSC socket fits the same footprint, but no board has been built with it yet |  |  |  | 75×50 | 5 mm | yes | — |  |
+| ACE RAM Patch | 1.0 | Made, matches order | **Tested**: built and tested: its decode is wrong, and Rev 1.1 replaces it | Y94 | 2026-06-21 | `728f593` | 46×22 | — | — | — |  |
+| ACE RAM Patch | 1.1 | Made, matches order | **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03 | Y99 | 2026-09-24 | `a216b17` | 92.5×13 | — | — | — |  |
+| ACE SD Adapter Bottom | 1.1 | Made, matches order | **Tested** | Y105 | 2026-11-28 | `2cded2b` | 75×50 | 5 mm | — | — |  |
+| ACE SD Adapter Top | 1.1 | Made, matches order | **Tested** | Y106 | 2026-11-28 | `2cded2b` | 75×50 | 5 mm | — | — | U5 was turned to 270° in JLCPCB's placement review of order Y106 |
 
-JLCPCB's orders were checked on 2026-11-04: each production zip marked *Made, matches order* was compared byte for byte with JLCPCB's copy, and its PCB regenerated to the same copper, mask, outline and holes. Each time this table is written, every PCB is checked again against its production zip, for copper and drill holes. Tindie stock is each revision's stock in its computer's Tindie listing, from `Data/tindie.json`; a dash is a revision not on sale.
+JLCPCB's orders were checked on 2026-11-04: each production zip marked *Made, matches order* was compared byte for byte with JLCPCB's copy, and its PCB regenerated to the same copper, mask, outline and holes. Each time this table is written, every PCB is checked again against its production zip, for copper and drill holes.
 
 <!-- History: hand-written. forge keeps everything from here to the end. -->
 
@@ -56,7 +56,7 @@ What changed in each revision of each board, newest first. The table above has t
 
 ### ACE CF Adapter
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Surface-mount parts, so JLCPCB can assemble the board as it does the ACE SD Adapter (owner, 2026-11-20). D1 is the ACE SD Adapter Top's `ACT` LED, a red 0805 (Lite-On LTST-C170KRKT), and R1–R5 are 0805 resistors (YAGEO RC0805FR), each with an LCSC number. The circuit is Rev 1.0's: the same parts on the same nets, in smaller packages. The CF socket was surface mount already, though its footprint was marked through-hole; it is now marked surface-mount, as its pads are, so JLCPCB's placement file includes it. J1, the right-angle header into the ACE Board, stays through-hole and is hand-soldered, as on the ACE SD Adapter Bottom. Placed and routed by the owner (2026-11-20).
 - Annotated properly: `J21` is now `J1`, and `J3` is now `J2`. Rev 1.0 was never annotated, so those two numbers came from another project.
@@ -64,7 +64,7 @@ What changed in each revision of each board, newest first. The table above has t
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/ACE CF Adapter/Rev 1.0/` and `Production/ACE CF Adapter/Rev 1.0/` match the boards JLCPCB made (order Y89). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received. Its CF socket is hand-soldered: `101D-TAAB-R01`, in [BOM.md](BOM.md#ace-cf-adapter).
+- Initial release. `Hardware/ACE CF Adapter/Rev 1.0/` and `Production/ACE CF Adapter/Rev 1.0/` match the boards JLCPCB made (order Y89). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received. Its CF socket is hand-soldered: `101D-TAAB-R01`, in [BOM.md](BOM.md#ace-cf-adapter).
 
 ### ACE SD Adapter Bottom
 

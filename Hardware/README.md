@@ -90,7 +90,7 @@ A CompactFlash adapter board that connects to the Storage header on the ACE Boar
 
 - **Interface**: 8-bit IDE (True IDE) mode
 - **Storage**: CompactFlash socket. The BIOS filesystem divides the card into 256 disk banks of 1 MB each, so 256 MB is the usable capacity regardless of the card fitted
-- **Revisions**: Rev 1.0 is the board on sale, and its silkscreen says `J21` for STORAGE and `J3` for the CF socket. See the [revision history](../REVISIONS.md#ace-cf-adapter)
+- **Revisions**: Rev 1.0's silkscreen says `J21` for STORAGE and `J3` for the CF socket. See the [revision history](../REVISIONS.md#ace-cf-adapter)
 
 ## ACE RAM Patch
 `Hardware/ACE RAM Patch/`

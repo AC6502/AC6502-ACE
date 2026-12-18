@@ -8,7 +8,7 @@ AC6502-ACE
 The **ACE** (All-in-one Computer Experience) is a complete 65C02 computer on one board, with its own keyboard, VGA
 video, sound, storage, a serial port, a real-time clock and two joystick ports. It boots straight to BASIC.
 
-**[Website](https://ac6502.org/ace)** · **[Docs](https://docs.ac6502.org/ace)** · **[Build it](#build-it)** · **[Buy boards](https://www.tindie.com/stores/acwrightdesign/)**
+**[Website](https://ac6502.org/ace)** · **[Docs](https://docs.ac6502.org/ace)** · **[Build it](#build-it)**
 
 ## What's on the board
 
@@ -58,8 +58,7 @@ Each revision carries one of three labels:
 ## Build it
 
 1. **Choose the revisions** in the table above.
-2. **Get the boards.** Buy them on [Tindie](https://www.tindie.com/stores/acwrightdesign/), or order them from
-   JLCPCB with the files in [Production/](Production/README.md).
+2. **Get the boards.** Order them from JLCPCB with the files in [Production/](Production/README.md).
 3. **Get the parts.** [BOM.md](BOM.md) lists every part of every revision, with supplier numbers, carts to upload to
    Digi-Key and Mouser, known issues and build notes.
 4. **Build it** with the guide for your revision, made for printing:
