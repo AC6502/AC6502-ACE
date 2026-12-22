@@ -469,8 +469,9 @@ every value `$C0`–`$FE` back from `$3C`.
 7. **A cure without a buffer.** At a failing step, a 33 Ω resistor in series with each data pin. *Predicted:* clean.
    It would run an Alliance without the patch's 74HCT245.
 8. **The ACIA as a load** (added 2026-12-21; [why](#the-acia-as-a-suspect-2026-12-21)). The 2625 on the rig, in three
-   steps: no ACIA; then the R6551AP on D0–D7, A0, A1, `PHI2`, `RWB`, power and ground, with `CS1B` and `RESB` tied
-   high; then the ACIA out and, in its place, capacitors of the value measured at its pins. If test 1 found a failing
+   steps: no ACIA; then the R6551AP on D0–D7, A0, A1, `PHI2`, `RWB`, power and ground, with `CS1B` tied
+   high, `RESB` held low at power-on and then high, and its 1.8432 MHz crystal fitted, because on a machine its
+   oscillator runs whether or not anything uses the serial port; then the ACIA out and, in its place, capacitors of the value measured at its pins. If test 1 found a failing
    load, the three steps are run at that load too. 30 minutes a step, the count kept by value, and the first step run
    again at the end. *Predicted:* the ACIA changes the count or the value no more than the capacitors do. *If only the
    real ACIA does it,* the chip is doing something of its own, and the next thing is test 3's check, on the ACIA in
