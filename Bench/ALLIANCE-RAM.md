@@ -424,6 +424,23 @@ One statement fits every result above, the scope's, the rig's and NT-A's:
   that does something of its own, because every scope capture and the rig had the same parts fitted. The tests below
   can.
 
+### The ACIA as a suspect (2026-12-21)
+
+The owner asked whether the R6551AP, an NMOS part, could keep the Alliance from driving the bus only by being on it.
+
+- **It was on the bus of every machine that failed.** The ACE's U4 and the Serial Card's U3 held an R6551AP in every
+  session on every machine, unless its record says otherwise (owner, 2026-12-21). The exceptions were the tests that got
+  the R65C51P2 working, and no RAM test ran with that chip fitted. The base, 0X, had four chips on D0–D7: the CPU,
+  the RAM, the ROM and the ACIA.
+- **The two setups where an Alliance stayed clean had no ACIA on the RAM's pins:** the rig has none, and the patch's
+  74HCT245 stands between them. Both took every other load off too, so they don't single it out.
+- **Nothing shows it holding a line against the RAM.** The right value comes out first, and then the wrong one is a
+  full logic level at both pins. The misses go both ways, a 0 read as 1 and a 1 read as 0. The Hitachi drives more
+  weakly and never missed with the same ACIA fitted.
+- **It isn't selected on these reads.** By the netlist, its `CS1B` is IO5B, which U19 can pull low only with A15 high.
+- **So on paper it is a load like the others,** and it has never been taken away or changed on its own. Opening its IO
+  ENABLE switch only deselects it and leaves its pins on the bus. Test 8 below is the one for it.
+
 ### The tests it calls for, none of them on an AC6502
 
 Each has its reading fixed here, before it is run. They use the RAM rig of 2026-11-28, whose replay already reads
@@ -451,6 +468,14 @@ every value `$C0`–`$FE` back from `$3C`.
    is late on every read and never misses; a value that disturbs less is never late.
 7. **A cure without a buffer.** At a failing step, a 33 Ω resistor in series with each data pin. *Predicted:* clean.
    It would run an Alliance without the patch's 74HCT245.
+8. **The ACIA as a load** (added 2026-12-21; [why](#the-acia-as-a-suspect-2026-12-21)). The 2625 on the rig, in three
+   steps: no ACIA; then the R6551AP on D0–D7, A0, A1, `PHI2`, `RWB`, power and ground, with `CS1B` and `RESB` tied
+   high; then the ACIA out and, in its place, capacitors of the value measured at its pins. If test 1 found a failing
+   load, the three steps are run at that load too. 30 minutes a step, the count kept by value, and the first step run
+   again at the end. *Predicted:* the ACIA changes the count or the value no more than the capacitors do. *If only the
+   real ACIA does it,* the chip is doing something of its own, and the next thing is test 3's check, on the ACIA in
+   the CF card's place. *If every step is clean,* the ACIA alone isn't enough on the rig, which doesn't clear it on a
+   machine's heavier bus.
 
 ### The test programs and tools
 
