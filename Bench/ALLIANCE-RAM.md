@@ -407,6 +407,29 @@ One statement fits every result above, the scope's, the rig's and NT-A's:
   read would look like at the pins, and no sheet describes it. Which input takes the disturbance, and which of the
   bus's properties matters most (capacitance, the length of the stubs, the supply's return), aren't known either.
 
+### What others have published (2026-12-21)
+
+- **The mechanism is a known one.** Quality Semiconductor's application note AN-01, *Ground Bounce Noise in TTL Logic*
+  (1997, now IDT's; [PDF](https://www.hep.ucl.ac.uk/~mp/ELECTRONICS/IDT-QS5917T-T_PLL_Appl-Note-AN-01_TTL-GROUND-BOUNCE.pdf)),
+  says on page 3 that when a chip's outputs switch together, its internal ground moves, and its own inputs then seem to
+  change. On a RAM this puts noise on the address lines, which "can result in longer access times because of disturbance
+  of the address decoders and reactivation of the address transition detect circuitry".
+  - That is the second read of the explanation above, and the late good reads are its longer access time.
+  - The note also says the undershoot after the pulse makes an input held low look as if it had a positive pulse on it.
+    Every pointer address that missed on the ACE had A0 low.
+  - It shows the noise growing with the load on each output and with the package's inductance, and falling with a
+    resistor in series (its figures 9, 10 and 12). Tests 1 and 7 below rest on the same two effects.
+  - It is about other chips. It doesn't say that the Alliance has such a circuit, or that a second read can end wrong,
+    and its figures are for outputs falling, where the Alliance's rise.
+- **Another builder had trouble with this chip, but with writes.** On 6502.org in December 2016
+  ([thread](https://6502.org/forum/viewtopic.php?f=4&t=4329)), AS6C62256-55s failed a RAM test with write errors at
+  6 MHz, more than one sample, where a 70 ns BS62LV256 ran clean at 8 MHz. No cause was found. It is a hint, not a match.
+- **No report of this read fault was found.** That was a short search, not a thorough one.
+- **The capacitor's layout doesn't explain the patch's clean runs.** Measured from the PCB files, the 100 nF nearest the
+  RAM sits 3.1 mm from pin 28 on the ACE Alliance RAM Patch, with its ground pad 39 mm from pin 14. On the boards that
+  failed it is 3.5 to 3.9 mm and 37 to 42 mm. The patch read clean with the same layout, so hypothesis 2 on its own is
+  weaker.
+
 ### The CF card and the 1 MB cart as suspects
 
 - **Neither can be driving the bus.** The wrong level was a full 5.2 V at both pins in 17 of 17 misses caught on the
@@ -491,6 +514,19 @@ every value `$C0`–`$FE` back from `$3C`.
   straight after a `$00`, about a million times a run for each value. One such read missed between once in 570
   (1,845 in 1,048,576) and less than once in a million. Ordinary programs make that read rarely and seldom on the
   value that is missing, which fits the fault never having been seen in normal use.
+- **Their records in RAM weren't disturbed** (checked 2026-12-21). `romreads` and the build-up's checker keep their
+  counts and records in the RAM under test and print them at the end. The owner asked whether anything could have
+  changed them in between. [`tools/review/records.py`](tools/review/records.py) checks every log:
+  - *`romreads`, 91 runs, 45 of them with misses, 8,168 misses:* the running count, the total, the counts by page and the
+    number of records agree in every run.
+  - *Its 4,715 records against the BIOS image:* every record's three bytes are ROM bytes the fault explains. The
+    A13-flipped read is right in all 4,715 and the third read in 4,712. The other 3 are third reads that missed too.
+    Every wrong first read is the ROM's byte from a page one or two bits away.
+  - *The checker, 106 finished runs, 31,478 misses:* the totals, the sections' counts and the records agree in every
+    run, and the program's sum of its own code came out right at the end of all 106. Seven more runs stopped early.
+  - *The scope ROM* keeps no record in RAM: it holds the bits that failed in the VIA's output register.
+  - *What this can't show:* a miss that was never counted. If both reads of a pair go wrong the same way, `romreads`
+    sees no difference. So the counts could be a little low, but not invented.
 
 ## The VCS at 1 MHz (2026-12-16)
 
