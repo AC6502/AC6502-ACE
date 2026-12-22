@@ -119,6 +119,12 @@ they were written for, which are in `writeups/`.
 Built from here on 2026-11-28, `build.sh` gave `scoperom.bin` with SHA-256 `a301ae63…`, the image the legs ran, and
 `make build/normal/ramrig.hex` gave the rig's normal build, `546ff8ad…`.
 
+## Running the test with U4 out
+
+The scope ROM with the ACIA out of its socket: the legs and their readings are in
+[ALLIANCE-RAM.md](ALLIANCE-RAM.md#the-bench-test-with-u4-out-2026-12-21). The ROM and the machine are steps 1 and 2 of
+*Running NT-A*, below.
+
 ## Running NT-A
 
 NT-A runs the scope ROM and its watcher on the ACE, as in SCOPEROM's leg L4, in three legs: A1 and A2 with the 2625

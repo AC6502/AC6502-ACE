@@ -439,7 +439,8 @@ The owner asked whether the R6551AP, an NMOS part, could keep the Alliance from 
   weakly and never missed with the same ACIA fitted.
 - **It isn't selected on these reads.** By the netlist, its `CS1B` is IO5B, which U19 can pull low only with A15 high.
 - **So on paper it is a load like the others,** and it has never been taken away or changed on its own. Opening its IO
-  ENABLE switch only deselects it and leaves its pins on the bus. Test 8 below is the one for it.
+  ENABLE switch only deselects it and leaves its pins on the bus. Test 8 below is the one for it on the
+  rig, and [the bench test with U4 out](#the-bench-test-with-u4-out-2026-12-21) is the one on the ACE.
 
 ### The tests it calls for, none of them on an AC6502
 
@@ -510,6 +511,40 @@ in J9; BIOS 1.8; no cart and no CF card), at 1 MHz, with the Alliance that was i
 
 At 2 MHz the same VCS broke with either board on its ribbon, with either chip. That is kept apart, in AC6502-VCS
 issue #4: there the reads checked were right, and a write also landed on the next address.
+
+## The bench test with U4 out (2026-12-21)
+
+This test asks one question: **does the fault need the ACIA?** It is the one test on an ACE that doesn't wait for the
+rig (owner, 2026-12-21). It hasn't been run.
+
+- **Why the scope ROM:** it has no BIOS and no serial port, so the ACE runs it with U4 empty. Every leg of 2026-11-27
+  already ran without touching the ACIA, and the Alliance failed in all five of its legs. So traffic on the serial port
+  isn't needed for the fault. What no run has shown is whether the chip's presence is: its pins on the bus, its supply
+  current and its crystal oscillator.
+- **The machine:** as in SCOPEROM's leg L4 ([README.md](README.md#running-nt-a), steps 1 and 2): the scope ROM in U8,
+  the 2625 directly in U7, U14 the `54AG5VM G4`, J1 at 2 MHz, every SW69 position closed, the CF Adapter and its card on
+  J21, the VGA cable in, no cart. The serial cable is out of J12 in every leg. U10 stays in. Only U4 changes, with the
+  power off.
+
+| Leg | U4 | Length | Run it |
+|---|---|---|---|
+| P1 | out | to the first miss, or 60 minutes | always |
+| P2 | the R6551AP in | to the first miss, or 60 minutes | only if P1 is clean |
+| P3 | out | to the first miss, or 60 minutes | only if P1 is clean and P2 fails |
+
+- **How a miss shows:** a pin of J9 goes low and stays low until the power is off, so a meter reads it. PB0 to PB7 are
+  J9 pins 4, 6, 8, 10, 9, 7, 5 and 3. Read them all once after power-on: every one must be high.
+- **A clean leg needs the scope on PA0** (J10 pin 4), at its start and its end. PA0 pulses low once a pass while the ROM
+  runs. A machine that never started also reads high on all of J9, so the meter alone can't show a clean leg.
+- **The reading, fixed before the run:**
+  - *P1 misses:* the fault doesn't need the ACIA, and the question is closed. One miss is enough. The ACIA could still
+    change how often it misses, as other loads do.
+  - *P1 clean, P2 misses, P3 clean:* this points to the ACIA, and rig test 8 is next, to say whether it is a load or
+    something of its own. It isn't proof: in leg L4b the 2625 missed only twice in 69 minutes, so at that rate about one
+    60-minute leg in six is clean by chance.
+  - *P1 clean, P2 misses, P3 misses:* the fault doesn't need the ACIA.
+  - *P1 and P2 both clean:* the machine isn't failing that day, and the test says nothing.
+- **What to expect:** a miss in P1. The same chip missed within 23 seconds in leg L4.
 
 ## Kept for later
 
