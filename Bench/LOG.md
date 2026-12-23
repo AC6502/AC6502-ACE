@@ -8,7 +8,7 @@ repository says so, and that repository's `Bench/LOG.md` has a pointer back here
 What the sessions found together is in the findings: [2MHZ.md](2MHZ.md) (2 MHz, 2026-11-09 to 2026-11-11),
 [ALLIANCE-RAM.md](ALLIANCE-RAM.md) (the Alliance RAM's read fault, 2026-11-21 to 2026-11-28) and [INPUT.md](INPUT.md)
 (the keyboards and joysticks, 2026-11-21 and 22). How the folders and tools are laid out is in [README.md](README.md).
-The tools that write new entries are in `Tools/bench/`.
+The tools that write new entries are in AC6502-FORGE's `bench/`.
 
 **The board and parts these entries name:**
 - **The ACE:** the ACE Board Rev 1.0 with the ACE RAM Patch Rev 1.1 soldered in U12 and U13's place, change 8's SID
@@ -25,10 +25,31 @@ The tools that write new entries are in `Tools/bench/`.
 - **U1:** a WDC W65C02S6TPG-14 marked A6F180.2 2349G002 ("the first CPU"). The second CPU, used once, has the same
   markings.
 - **The other chips named:** U2 the VIA (W65C22N), U3 the PICO9918 PRO video card, U6 the ATmega keyboard controller,
-  U8 the ROM socket (an AT28C256), U9 the ARMSID, U15 the banked RAM (AS6C4008), U18 the RTC (DS1511Y), U20 the video
+  U8 the ROM socket (an AT28C256), U9 the ARMSID, U15 the banked RAM (AS6C4008), U18 the RTC (a DS1511Y; the RTC Adapter 1.1 from 2026-12-23), U20 the video
   card's select (74HC138), U21 and U22 the bank latches (74HC573).
 
 ---
+
+## 2026-12-23 · The RTC Adapter 1.1 in the ACE, in place of the DS1511Y
+<!-- bench session: logs/2026-12-23-rtc-adapter/ -->
+
+- **Machine:** ACE: the ACE Board Rev 1.0, with the ACE RAM Patch Rev 1.1; the RTC Adapter Rev 1.1 (AC6502-COB), newly built, in U18's socket in place of the DS1511Y (moved 2026-12-23); the ACE SD Adapter Rev 1.1, on J21
+- **Parts:** U18 the RTC Adapter; U7 the Hitachi HM62256LP-70; a CR2032 in BT1; no cartridge, and no card in J17
+- **Supply:** not measured
+- **Jumpers and switches:** J1 at 2 MHz; every SW69 position closed; VGA connected
+- **Clock:** 2 MHz
+- **ROM:** BIOS 2.2.0 (the reset vector reads 46645)
+- **Program:** `hctwrites`, with the SD card hidden from it (`POKE 781,PEEK(781) AND 247`); and BASIC over serial, by the three scripts in the log folder: `regs.mjs`, `set.mjs` and `after.mjs`.
+- **Result**, run by run in order:
+  - `hctwrites` ×1: 0 failures (RTC memory only, the SD card skipped)
+  - As found, before anything was set: `HW_PRESENT` `$FF`; Control B `$80`, so its CS bit was 0; `DATE` and `TIME`
+    2822-12-23 20:32:26, with `$1A` in the hour register, which isn't BCD. The memory held a power-up pattern.
+  - Set from the Mac to 2026-12-23 10:39:00. Four reads over a minute agreed with the Mac to the second.
+  - Slot 15 written with `NVSAVE` and loaded back: the same 14 bytes, `NVSTAT` 1.
+  - Switched off for about a minute (the owner) and on again: `RTC` on the boot line, `HW_PRESENT` `$FF`, Control B
+    `$80`, the clock still with the Mac to the second, all 256 bytes of memory as they were, and slot 15 the same.
+- **Log:** [`logs/2026-12-23-rtc-adapter/`](logs/2026-12-23-rtc-adapter/)
+- **Conclusion:** the RTC Adapter 1.1 runs in the ACE in place of the DS1511Y, at 2 MHz with BIOS 2.2.0, and keeps the time and its memory with the power off on the CR2032. An RTC Card is still to be tried ([AC6502-COB #2](https://github.com/AC6502/AC6502-COB/issues/2)).
 
 ## 2026-12-09 · romreads at 2 MHz: Alliances on the ACE Alliance RAM Patch 1.0 and directly in U7
 <!-- bench session: logs/2026-12-09-alliance-patch/ -->

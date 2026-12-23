@@ -1,0 +1,14 @@
+{
+  "step": "hctwrites",
+  "outcome": "done",
+  "total": 0,
+  "rtc": {
+    "errors": 0,
+    "restoreErrors": 0,
+    "records": []
+  },
+  "cf": null,
+  "label": "RTC memory only, the SD card skipped",
+  "started": "2026-12-23T16:38:44.703Z",
+  "finished": "2026-12-23T16:38:52.076Z"
+}

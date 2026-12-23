@@ -18,7 +18,7 @@ BIOS = 'BIOS 2.2.0 or later'
 
 def rtc(rev):
     """What U18 takes: on the boards page in the Rev 1.0 guide, with the parts that matter in the Rev 1.1 guide."""
-    return f'''<p><b>The RTC</b>, U18, takes a DS1511Y+, the part every ACE has been tested with, or the RTC Adapter from AC6502-COB, a DS1501 and its crystal on a plug{", or, on Rev 1.1 only, a DS1501YN+, which runs on the board's crystal Y2" if rev == "1.1" else ""}. Both alternatives are untested. With either, keep the CR2032 in BT1, its only backup, and use {BIOS}, which clears the DS1501's Crystal Select bit at every boot.</p>'''
+    return f'''<p><b>The RTC</b>, U18, takes a DS1511Y+, the part every ACE has been tested with, or the RTC Adapter from AC6502-COB, a DS1501 and its crystal on a plug{", or, on Rev 1.1 only, a DS1501YN+, which runs on the board's crystal Y2" if rev == "1.1" else ""}. The adapter passed on an ACE Board Rev 1.0 (2026-12-23){"; the DS1501YN+ is untested" if rev == "1.1" else ""}. With {"either" if rev == "1.1" else "the adapter"}, keep the CR2032 in BT1, its only backup, and use {BIOS}, which clears the DS1501's Crystal Select bit at every boot.</p>'''
 
 
 JOYSTICKS = """<h3>Joysticks</h3>

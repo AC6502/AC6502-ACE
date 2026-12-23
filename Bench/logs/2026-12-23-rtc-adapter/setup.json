@@ -1,0 +1,30 @@
+{
+  "title": "The RTC Adapter 1.1 in the ACE, in place of the DS1511Y",
+  "machine": "ACE",
+  "boards": [
+    {
+      "board": "ACE Board",
+      "rev": "1.0",
+      "repo": "ACE",
+      "note": "with the ACE RAM Patch Rev 1.1"
+    },
+    {
+      "board": "RTC Adapter",
+      "rev": "1.1",
+      "repo": "COB",
+      "note": "newly built, in U18's socket in place of the DS1511Y (moved 2026-12-23)"
+    },
+    {
+      "board": "ACE SD Adapter",
+      "rev": "1.1",
+      "repo": "ACE",
+      "note": "on J21"
+    }
+  ],
+  "parts": "U18 the RTC Adapter; U7 the Hitachi HM62256LP-70; a CR2032 in BT1; no cartridge, and no card in J17",
+  "supply": "not measured",
+  "jumpers": "J1 at 2 MHz; every SW69 position closed; VGA connected",
+  "clock": "2 MHz",
+  "rom": "BIOS 2.2.0 (the reset vector reads 46645)",
+  "conclusion": "the RTC Adapter 1.1 runs in the ACE in place of the DS1511Y, at 2 MHz with BIOS 2.2.0, and keeps the time and its memory with the power off on the CR2032. An RTC Card is still to be tried ([AC6502-COB #2](https://github.com/AC6502/AC6502-COB/issues/2))."
+}
