@@ -49,7 +49,7 @@ The tools that write new entries are in AC6502-FORGE's `bench/`.
   - Switched off for about a minute (the owner) and on again: `RTC` on the boot line, `HW_PRESENT` `$FF`, Control B
     `$80`, the clock still with the Mac to the second, all 256 bytes of memory as they were, and slot 15 the same.
 - **Log:** [`logs/2026-12-23-rtc-adapter/`](logs/2026-12-23-rtc-adapter/)
-- **Conclusion:** the RTC Adapter 1.1 runs in the ACE in place of the DS1511Y, at 2 MHz with BIOS 2.2.0, and keeps the time and its memory with the power off on the CR2032. An RTC Card is still to be tried ([AC6502-COB #2](https://github.com/AC6502/AC6502-COB/issues/2)).
+- **Conclusion:** the RTC Adapter 1.1 runs in the ACE in place of the DS1511Y, at 2 MHz with BIOS 2.2.0, and keeps the time and its memory with the power off on the CR2032. The owner took this as the adapter's test, for the RTC Card's socket too ([AC6502-COB #2](https://github.com/AC6502/AC6502-COB/issues/2)).
 
 ## 2026-12-09 · romreads at 2 MHz: Alliances on the ACE Alliance RAM Patch 1.0 and directly in U7
 <!-- bench session: logs/2026-12-09-alliance-patch/ -->

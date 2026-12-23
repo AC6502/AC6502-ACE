@@ -62,7 +62,7 @@ also puts the crystal on the board (`Y2`), so its socket takes the bare chip too
 | Rev | DS1511Y | RTC Adapter | DS1501 (DIP) |
 |---|---|---|---|
 | 1.0 | Yes, the part it was made and tested with | Yes, tested (2026-12-23) | No: it has no crystal |
-| 1.1 | Yes | Yes, untested | Yes, untested |
+| 1.1 | Yes | Yes | Yes, untested |
 
 **U18 resets the machine at power-on.** Its `/RST` (pin 4) is on `RESB`. The DS1511Y holds it low until `VCC` rises
 past its power-fail trip (4.20 to 4.50 V), and for 35 to 200 ms after, so with U18 fitted the machine resets itself

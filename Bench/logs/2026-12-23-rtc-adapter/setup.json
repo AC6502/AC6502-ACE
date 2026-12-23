@@ -26,5 +26,5 @@
   "jumpers": "J1 at 2 MHz; every SW69 position closed; VGA connected",
   "clock": "2 MHz",
   "rom": "BIOS 2.2.0 (the reset vector reads 46645)",
-  "conclusion": "the RTC Adapter 1.1 runs in the ACE in place of the DS1511Y, at 2 MHz with BIOS 2.2.0, and keeps the time and its memory with the power off on the CR2032. An RTC Card is still to be tried ([AC6502-COB #2](https://github.com/AC6502/AC6502-COB/issues/2))."
+  "conclusion": "the RTC Adapter 1.1 runs in the ACE in place of the DS1511Y, at 2 MHz with BIOS 2.2.0, and keeps the time and its memory with the power off on the CR2032. The owner took this as the adapter's test, for the RTC Card's socket too ([AC6502-COB #2](https://github.com/AC6502/AC6502-COB/issues/2))."
 }
