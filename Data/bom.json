@@ -45,7 +45,8 @@
  "ACE|ACE Board|1.1": {
   "notes": {
    "U18": "Or a DS1501YN+, which runs on Y2. See the build notes.",
-   "Y2": "Fit it with a DS1511Y too, which has no pins to meet it."
+   "Y2": "Fit it with a DS1511Y too, which has no pins to meet it.",
+   "C31": "7 mm tall, to fit under the top, which sits 10 mm above the board. Many 10 µF electrolytics are 11 mm tall, and the top won't go down over one."
   }
  },
  "ACE|ACE RAM Patch|1.0": {
