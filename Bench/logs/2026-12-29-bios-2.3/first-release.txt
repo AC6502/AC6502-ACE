@@ -1,0 +1,8 @@
+VARTAB after power-on (2050 is an empty program): 2050
+LIST: ""
+RAM from $0800: 00 00 49 00 83 20 00 00 00 40 00 ff 00 ff 00 00 00 00 00 ff 00 ff 00 00
+PRINT 3>(1=1);1<(2>1): -1 0
+HW_PRESENT: 255 | ROM text: "AC6502 BIOS v2.3"
+PAUSE 1000 by the Mac: 6.42 s
+PAUSE 1000 by the Mac: 5.65 s
+by the RTC: "00:00:28\n00:00:33\n"
