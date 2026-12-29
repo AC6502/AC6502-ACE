@@ -1,0 +1,30 @@
+{
+  "title": "The BIOS's BASIC test suite on the ACE, at 2 MHz",
+  "machine": "ACE",
+  "boards": [
+    {
+      "board": "ACE Board",
+      "rev": "1.0",
+      "repo": "ACE",
+      "note": "with the ACE RAM Patch Rev 1.1"
+    },
+    {
+      "board": "RTC Adapter",
+      "rev": "1.1",
+      "repo": "COB",
+      "note": "in U18's socket"
+    },
+    {
+      "board": "ACE SD Adapter",
+      "rev": "1.1",
+      "repo": "ACE",
+      "note": "on J21"
+    }
+  ],
+  "parts": "the ACE's standing setup, not read off the board again: U7 the Hitachi HM62256LP-70; U18 the RTC Adapter; no cartridge, and no card in J17",
+  "supply": "not measured",
+  "jumpers": "J1 at 2 MHz (owner); every SW69 position closed (standing setup); VGA connected",
+  "clock": "2 MHz",
+  "rom": "BIOS 2.2.0",
+  "conclusion": "BASIC works on the ACE at 2 MHz as the manual says, but for one fault: `SETDATE` takes a century over 39, which the clock can't hold, and stores another ([AC6502-BIOS #8](https://github.com/AC6502/AC6502-BIOS/issues/8), [AC6502-EMULATOR #9](https://github.com/AC6502/AC6502-EMULATOR/issues/9)). `PAUSE` is half as long at 2 MHz, because the BIOS counts CPU cycles."
+}

@@ -1,0 +1,4 @@
+medium: the built-in drive, 16 disks
+DISK 0: "A0      .    128" "A1      .    700" "A2      .    512" "A3      .    4096" "A4      .    16384" "PROG    .    90" "ON16    .    128" "FROMSD  .    16384" "MARKER  .TMP 13"
+DISK 1: "FROM2M  .    16384" "E0      .    128" "E1      .    700" "E2      .    512" "E3      .    4096" "E4      .    16384"
+erased 2 disks; files left on any disk: 0

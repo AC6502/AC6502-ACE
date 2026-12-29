@@ -30,6 +30,27 @@ The tools that write new entries are in AC6502-FORGE's `bench/`.
 
 ---
 
+## 2026-12-29 · The BIOS's BASIC test suite on the ACE, at 2 MHz
+<!-- bench session: logs/2026-12-29-basic-suite/ -->
+
+- **Machine:** as in the entry below, the same sitting, with a card in the ACE SD Adapter until the last run.
+- **Jumpers and switches:** J1 at 2 MHz; every SW69 position closed (standing setup); VGA connected
+- **Clock:** 2 MHz
+- **ROM:** BIOS 2.2.0 (the reset vector reads 46645)
+- **Program:** AC6502-BIOS `tests/hardware.mjs --erase`, new that day, which types the suite's BASIC cases over serial and
+  compares what comes back through the serial mirror; and, in the log folder, `hands.bas`, `century.mjs` and `clear.mjs`.
+- **Result:**
+  - The suite: 91 cases passed of 92, and both self-checks failed as they must (`suite-2mhz.jsonl`). Three were skipped:
+    one needs a prepared card, and two time `PAUSE` against the clock and need 1 MHz.
+  - The case that failed sets the year 9999 and got 1999. The clock keeps six bits of the century: 39 reads back as 39,
+    40 as 0 and 99 as 19 (`century.txt`).
+  - `hands.bas`, run by the owner with the ACE's own keyboard and a joystick: color and text, tiles, a sprite, scrolling
+    and the second layer, sound, five keys, and the joysticks, all right.
+  - Afterwards every disk on the card and on the built-in drive was emptied and the clock's memory set to 0, at the
+    owner's word (`clear-1.txt`, `clear-2.txt`).
+- **Log:** [`logs/2026-12-29-basic-suite/`](logs/2026-12-29-basic-suite/)
+- **Conclusion:** BASIC works on the ACE at 2 MHz as the manual says, but for one fault: `SETDATE` takes a century over 39, which the clock can't hold, and stores another ([AC6502-BIOS #8](https://github.com/AC6502/AC6502-BIOS/issues/8), [AC6502-EMULATOR #9](https://github.com/AC6502/AC6502-EMULATOR/issues/9)). `PAUSE` is half as long at 2 MHz, because the BIOS counts CPU cycles.
+
 ## 2026-12-29 · BASIC's line 10 at 2 MHz: a program made of power-on RAM, and the line entered 500 times
 <!-- bench session: logs/2026-12-29-line-10/ -->
 
