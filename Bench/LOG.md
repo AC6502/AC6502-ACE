@@ -30,6 +30,16 @@ The tools that write new entries are in AC6502-FORGE's `bench/`.
 
 ---
 
+## 2026-12-29 · The EEPROM to the last BIOS 2.3 image
+
+- **Machine:** no machine: U8's AT28C256, in the TL866II+.
+- **Program:** `minipro`: read twice first, then written, verified, and read back twice.
+- **Result:** `9725a399…` (2.3 without the fix for AC6502-BIOS #9) → BIOS 2.3 before its release, with every fix, SHA-256
+  `b123322b…`, every read-back matching.
+- **Log:** none; the reads are binary and stay on the bench machine.
+- **Conclusion:** the chip is ready for the ACE. It hasn't been started in it yet: the suite is to be run on it once
+  more ([AC6502-BIOS #10](https://github.com/AC6502/AC6502-BIOS/issues/10)).
+
 ## 2026-12-29 · BIOS 2.3 before its release, and the SD Adapter answering for the wrong register
 <!-- bench session: logs/2026-12-29-bios-2.3/ -->
 
