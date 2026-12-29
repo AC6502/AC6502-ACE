@@ -1,0 +1,30 @@
+{
+  "title": "BASIC's line 10 at 2 MHz: a program made of power-on RAM, and the line entered 500 times",
+  "machine": "ACE",
+  "boards": [
+    {
+      "board": "ACE Board",
+      "rev": "1.0",
+      "repo": "ACE",
+      "note": "with the ACE RAM Patch Rev 1.1"
+    },
+    {
+      "board": "RTC Adapter",
+      "rev": "1.1",
+      "repo": "COB",
+      "note": "in U18's socket"
+    },
+    {
+      "board": "ACE SD Adapter",
+      "rev": "1.1",
+      "repo": "ACE",
+      "note": "on J21"
+    }
+  ],
+  "parts": "the ACE's standing setup, not read off the board again: U7 the Hitachi HM62256LP-70; U18 the RTC Adapter; no cartridge, and no card in J17",
+  "supply": "not measured",
+  "jumpers": "J1 at 2 MHz (owner); every SW69 position closed (standing setup); VGA connected",
+  "clock": "2 MHz",
+  "rom": "BIOS 2.2.0",
+  "conclusion": "the junk line `65280` is a BIOS bug, BASIC taking power-on RAM for a program ([AC6502-BIOS #7](https://github.com/AC6502/AC6502-BIOS/issues/7)), and not the clock. The line 10 stored as line 1 on 2026-12-28 did not come back, over serial or on the ACE's own keyboard, so [#3](https://github.com/AC6502/AC6502-ACE/issues/3) is closed as not reproduced; its cause isn't known."
+}

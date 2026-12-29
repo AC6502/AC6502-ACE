@@ -30,6 +30,26 @@ The tools that write new entries are in AC6502-FORGE's `bench/`.
 
 ---
 
+## 2026-12-29 · BASIC's line 10 at 2 MHz: a program made of power-on RAM, and the line entered 500 times
+<!-- bench session: logs/2026-12-29-line-10/ -->
+
+- **Machine:** ACE: the ACE Board Rev 1.0, with the ACE RAM Patch Rev 1.1; the RTC Adapter Rev 1.1 (AC6502-COB), in U18's socket; the ACE SD Adapter Rev 1.1, on J21
+- **Parts:** the ACE's standing setup, not read off the board again: U7 the Hitachi HM62256LP-70; U18 the RTC Adapter; no cartridge, and no card in J17
+- **Supply:** not measured
+- **Jumpers and switches:** J1 at 2 MHz (owner); every SW69 position closed (standing setup); VGA connected
+- **Clock:** 2 MHz
+- **ROM:** BIOS 2.2.0
+- **Program:** `romreads`; and `lines.mjs`, in the log folder: `NEW`, `10 PRINT "HELLO"` and `LIST` over serial, each `LIST` compared.
+- **Result**, run by run in order:
+  - `romreads` ×2: 0 failures (run1), 0 failures (run2)
+  - As found, just powered on, the owner typed `10 PRINT "HELLO"` and `LIST` on the ACE's own keyboard: the line, then
+    `65280`, a line nobody typed. Read over serial before anything else was entered, `VARTAB` was `$0C10` (`$0810` is
+    right for that line), with power-on RAM after the line typed (`ram-as-found.txt`).
+  - `lines.mjs`, 500 entries: every `LIST` right (`lines.jsonl`). It ran before the `romreads` runs.
+  - The owner then typed the same line on the ACE's own keyboard and saw no failure; the number of tries wasn't noted.
+- **Log:** [`logs/2026-12-29-line-10/`](logs/2026-12-29-line-10/)
+- **Conclusion:** the junk line `65280` is a BIOS bug, BASIC taking power-on RAM for a program ([AC6502-BIOS #7](https://github.com/AC6502/AC6502-BIOS/issues/7)), and not the clock. The line 10 stored as line 1 on 2026-12-28 did not come back, over serial or on the ACE's own keyboard, so [#3](https://github.com/AC6502/AC6502-ACE/issues/3) is closed as not reproduced; its cause isn't known.
+
 ## 2026-12-23 · The RTC Adapter 1.1 in the ACE, in place of the DS1511Y
 <!-- bench session: logs/2026-12-23-rtc-adapter/ -->
 
