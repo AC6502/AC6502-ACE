@@ -5,7 +5,9 @@ ACE Board's `STORAGE` header as the ACE CF Adapter's CompactFlash card does, at 
 `LOAD`, `SAVE`, `DIR` and `FORMAT` work unchanged. The disks are on an SD card when one is in the slot, and on the
 adapter's built-in flash drive when not.
 
-Version 1.0.0. `ASDA Controller.uf2`, in this folder, is the build to flash.
+Version 1.0.1. `ASDA Controller.uf2`, in this folder, is the build to flash.
+
+**Use 1.0.1, not 1.0.0.** With 1.0.0 a read could be answered from the wrong register, depending on where the code doing the reading sat in memory, so files could read back wrong. BIOS 2.2.0 and 1.6 to 1.8 read a file's bytes from an address where it didn't happen; BIOS 1.5, 2.0.2 and 2.1.0, and programs that read the registers themselves, might not ([AC6502-ACE #4](https://github.com/AC6502/AC6502-ACE/issues/4)).
 
 > **Tested on an adapter.** On 2026-12-08 and 9 the first ACE SD Adapter ran on an ACE with the stock BIOS 2.2.0,
 > at 1 and 2 MHz: the BIOS found it at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an
@@ -119,7 +121,7 @@ The Pico 2's USB is a serial port for diagnostics. Open it in any terminal, at a
 banner when the port opens (the source hash differs from build to build):
 
 ```
-ASDA Controller 1.0.0 (source 0123456789ab), Storage Card Pro 1.1 / ACE SD Adapter 1.1
+ASDA Controller 1.0.1 (source 0123456789ab), Storage Card Pro 1.1 / ACE SD Adapter 1.1
 Copyright (c) 2026 A.C. Wright Design
 ```
 

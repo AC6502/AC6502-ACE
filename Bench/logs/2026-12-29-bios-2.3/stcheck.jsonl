@@ -1,0 +1,8 @@
+{"at":"2026-12-29T18:18:16.843Z","label":"as found, card in","passes":500,"registerErrors":0,"registerBits":"00000000","dataErrors":88329,"dataBits":"00000001","badSectors":500,"refused":0}
+{"at":"2026-12-29T18:18:27.515Z","label":"as found, card in","passes":500,"registerErrors":0,"registerBits":"00000000","dataErrors":88587,"dataBits":"00000001","badSectors":500,"refused":0}
+{"at":"2026-12-29T18:18:38.187Z","label":"as found, card in","passes":500,"registerErrors":0,"registerBits":"00000000","dataErrors":88565,"dataBits":"00000001","badSectors":500,"refused":0}
+{"at":"2026-12-29T18:18:48.859Z","label":"as found, card in","passes":500,"registerErrors":0,"registerBits":"00000000","dataErrors":89848,"dataBits":"00000001","badSectors":500,"refused":0}
+{"at":"2026-12-29T18:18:59.563Z","label":"as found, card in","passes":500,"registerErrors":0,"registerBits":"00000000","dataErrors":89447,"dataBits":"00000001","badSectors":500,"refused":0}
+{"at":"2026-12-29T18:43:46.760Z","label":"1 MHz, firmware 1.0.1","passes":500,"registerErrors":0,"registerBits":"00000000","dataErrors":0,"dataBits":"00000000","badSectors":0,"refused":244}
+{"at":"2026-12-29T18:43:51.752Z","label":"1 MHz, firmware 1.0.1","passes":500,"registerErrors":0,"registerBits":"00000000","dataErrors":0,"dataBits":"00000000","badSectors":0,"refused":244}
+{"at":"2026-12-29T18:49:26.560Z","label":"1 MHz, firmware 1.0.1, after the refusals","passes":1500,"registerErrors":0,"registerBits":"00000000","dataErrors":0,"dataBits":"00000000","badSectors":0,"refused":0}

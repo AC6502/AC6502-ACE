@@ -1,0 +1,32 @@
+{"at": "2026-12-29T18:20:55.674Z", "label": "2 MHz, card in", "k": 0, "lastFetchLow3": 2, "bytes": 51200, "wrong": 24496, "values": ["$01 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:21:00.264Z", "label": "2 MHz, card in", "k": 1, "lastFetchLow3": 3, "bytes": 51200, "wrong": 7374, "values": ["$01 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:21:04.825Z", "label": "2 MHz, card in", "k": 2, "lastFetchLow3": 4, "bytes": 51200, "wrong": 4623, "values": ["$28 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:21:09.353Z", "label": "2 MHz, card in", "k": 3, "lastFetchLow3": 5, "bytes": 51200, "wrong": 3118, "values": ["$28 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:21:13.993Z", "label": "2 MHz, card in", "k": 4, "lastFetchLow3": 6, "bytes": 51200, "wrong": 8838, "values": ["$01 x 255+", "$e0 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:21:18.488Z", "label": "2 MHz, card in", "k": 5, "lastFetchLow3": 7, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:21:22.969Z", "label": "2 MHz, card in", "k": 6, "lastFetchLow3": 0, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:21:27.417Z", "label": "2 MHz, card in", "k": 7, "lastFetchLow3": 1, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:25:05.100Z", "label": "1 MHz, firmware 1.0.0", "k": 0, "lastFetchLow3": 2, "bytes": 51200, "wrong": 27497, "values": ["$01 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:25:10.731Z", "label": "1 MHz, firmware 1.0.0", "k": 1, "lastFetchLow3": 3, "bytes": 51200, "wrong": 7798, "values": ["$01 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:25:16.300Z", "label": "1 MHz, firmware 1.0.0", "k": 2, "lastFetchLow3": 4, "bytes": 51200, "wrong": 5635, "values": ["$28 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:25:21.772Z", "label": "1 MHz, firmware 1.0.0", "k": 3, "lastFetchLow3": 5, "bytes": 51200, "wrong": 2909, "values": ["$28 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:25:27.372Z", "label": "1 MHz, firmware 1.0.0", "k": 4, "lastFetchLow3": 6, "bytes": 51200, "wrong": 8456, "values": ["$01 x 255+", "$e0 x 255+"], "fail": 0}
+{"at": "2026-12-29T18:25:32.652Z", "label": "1 MHz, firmware 1.0.0", "k": 5, "lastFetchLow3": 7, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:25:37.915Z", "label": "1 MHz, firmware 1.0.0", "k": 6, "lastFetchLow3": 0, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:25:43.195Z", "label": "1 MHz, firmware 1.0.0", "k": 7, "lastFetchLow3": 1, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:47:24.519Z", "label": "1 MHz, firmware 1.0.1", "k": 0, "lastFetchLow3": 2, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:47:29.879Z", "label": "1 MHz, firmware 1.0.1", "k": 1, "lastFetchLow3": 3, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:47:35.240Z", "label": "1 MHz, firmware 1.0.1", "k": 2, "lastFetchLow3": 4, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:47:40.598Z", "label": "1 MHz, firmware 1.0.1", "k": 3, "lastFetchLow3": 5, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:47:45.960Z", "label": "1 MHz, firmware 1.0.1", "k": 4, "lastFetchLow3": 6, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:47:51.333Z", "label": "1 MHz, firmware 1.0.1", "k": 5, "lastFetchLow3": 7, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:47:56.711Z", "label": "1 MHz, firmware 1.0.1", "k": 6, "lastFetchLow3": 0, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:48:02.087Z", "label": "1 MHz, firmware 1.0.1", "k": 7, "lastFetchLow3": 1, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:53:46.505Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 0, "lastFetchLow3": 2, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:53:50.984Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 1, "lastFetchLow3": 3, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:53:55.416Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 2, "lastFetchLow3": 4, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:53:59.800Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 3, "lastFetchLow3": 5, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:54:04.184Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 4, "lastFetchLow3": 6, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:54:08.552Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 5, "lastFetchLow3": 7, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:54:12.936Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 6, "lastFetchLow3": 0, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}
+{"at": "2026-12-29T18:54:17.352Z", "label": "2 MHz, firmware 1.0.1, straight after power-on", "k": 7, "lastFetchLow3": 1, "bytes": 51200, "wrong": 0, "values": [], "fail": 0}

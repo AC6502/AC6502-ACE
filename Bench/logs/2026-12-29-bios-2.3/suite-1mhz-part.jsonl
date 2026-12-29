@@ -1,0 +1,6 @@
+{"at":"2026-12-29T18:34:39.100Z","link":"/dev/cu.usbserial-FTDMBHZ7","mhz":1,"present":247,"vector":46815}
+{"at":"2026-12-29T18:34:59.303Z","id":"console/dir-lists-the-current-disk","ok":false,"ms":20198,"message":"timed out after 20000 ms waiting for /\\(Y/N\\)/ after sending \"FORMAT\\r\". Console said:\n    FORMAT\n    \n    ?NO DEVICE ERROR\n    OK\n    ","console":"NEW\r\n\r\nOK\r\nDISK 1\r\n\r\nOK\r\nFORMAT\r\n\r\n?NO DEVICE ERROR\r\nOK\r\n"}
+{"at":"2026-12-29T18:35:20.330Z","id":"console/save-and-load-round-trip","ok":false,"ms":20224,"message":"timed out after 20000 ms waiting for /\\(Y/N\\)/ after sending \"FORMAT\\r\". Console said:\n    FORMAT\n    \n    ?NO DEVICE ERROR\n    OK\n    ","console":"NEW\r\n\r\nOK\r\nDISK 1\r\n\r\nOK\r\nFORMAT\r\n\r\n?NO DEVICE ERROR\r\nOK\r\n"}
+{"at":"2026-12-29T18:35:26.050Z","id":"console/settime-and-setdate-round-trip","ok":true,"ms":4919}
+{"at":"2026-12-29T18:35:29.741Z","id":"console/time-and-date-report-the-clock","ok":true,"ms":3690}
+{"at":"2026-12-29T18:35:29.809Z","summary":"2 passed, 2 failed, 0 self-check, 0 skipped in 54s","failed":["console/dir-lists-the-current-disk","console/save-and-load-round-trip"]}

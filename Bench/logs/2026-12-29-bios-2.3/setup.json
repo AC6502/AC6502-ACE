@@ -1,0 +1,30 @@
+{
+  "title": "BIOS 2.3 before its release, and the SD Adapter answering for the wrong register",
+  "machine": "ACE",
+  "boards": [
+    {
+      "board": "ACE Board",
+      "rev": "1.0",
+      "repo": "ACE",
+      "note": "with the ACE RAM Patch Rev 1.1"
+    },
+    {
+      "board": "RTC Adapter",
+      "rev": "1.1",
+      "repo": "COB",
+      "note": "in U18's socket"
+    },
+    {
+      "board": "ACE SD Adapter",
+      "rev": "1.1",
+      "repo": "ACE",
+      "note": "on J21"
+    }
+  ],
+  "parts": "the ACE's standing setup, not read off the board again: U7 the Hitachi HM62256LP-70; U18 the RTC Adapter; no cartridge, and no card in J17",
+  "supply": "not measured",
+  "jumpers": "J1 at 2 MHz, then 1 MHz, then 2 MHz; every SW69 position closed (standing setup); VGA connected",
+  "clock": "2 MHz, 1 MHz, 2 MHz",
+  "rom": "BIOS 2.3 before release: SHA-256 64c67eb9\u2026, then 41681afe\u2026",
+  "conclusion": "BIOS 2.3 passes the whole suite on the ACE at 2 MHz with adapter firmware 1.0.1. The run before it, on 1.0.0, found that firmware answering reads for the wrong register at some code addresses ([#4](https://github.com/AC6502/AC6502-ACE/issues/4)); 1.0.1 read 0 bytes wrong at every address, at 1 and 2 MHz."
+}

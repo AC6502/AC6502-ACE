@@ -30,6 +30,41 @@ The tools that write new entries are in AC6502-FORGE's `bench/`.
 
 ---
 
+## 2026-12-29 · BIOS 2.3 before its release, and the SD Adapter answering for the wrong register
+<!-- bench session: logs/2026-12-29-bios-2.3/ -->
+
+- **Machine:** as in the entry below, the same sitting. The ACE SD Adapter was taken apart to flash its Pico 2 over USB, and
+  ran without its standoffs until the last suite run.
+- **Jumpers and switches:** J1 at 2 MHz, then 1 MHz, then 2 MHz; every SW69 position closed (standing setup); VGA connected
+- **ROM:** BIOS 2.3 before its release, in U8 (moved to the programmer and back twice, 2026-12-29): SHA-256 `64c67eb9…`,
+  then `41681afe…`, each read back twice. It differs from the released 2.2.0 by the cursor and the fixes for AC6502-BIOS #6, #7 and #8.
+- **Firmware:** the adapter's ASDA Controller 1.0.0, then 1.0.1, built with Arm GNU Toolchain 15.3.Rel1.
+- **Program:** AC6502-BIOS `tests/hardware.mjs --erase`; and, in the log folder, `keys.bas`, `stcheck.mjs` and `align.mjs`.
+- **Result:**
+  - Power-ons with the first image: the owner confirmed the header's 30718 bytes free, and the cursor.
+  - `keys.bas`, the second image: 54 keys typed on the ACE's own keyboard, three times, during 14,762 joystick reads. Two
+    rounds right; the third held the owner's own mistake and three Backspaces, all counted (`keys.txt`).
+  - The suite on 1.0.0: 88 of 92. The four that failed all use storage (`suite-2mhz.jsonl`).
+  - `stcheck.mjs` on 1.0.0: about a third of the bytes of a sector of zeros read as `$01`, and 0 register errors.
+  - `align.mjs`: the BIOS's own read loop run from eight addresses, 51,200 bytes at each. Bytes wrong, by the low three
+    bits of the last address before the read:
+
+    | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+    |---|---|---|---|---|---|---|---|---|
+    | 1.0.0, 2 MHz | 0 | 0 | 24496 | 7374 | 4623 | 3118 | 8838 | 0 |
+    | 1.0.0, 1 MHz | 0 | 0 | 27497 | 7798 | 5635 | 2909 | 8456 | 0 |
+    | 1.0.1, 1 MHz | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+    | 1.0.1, 2 MHz | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+  - After the adapter was put back with 1.0.1, first D6 and D7 came and went and the BIOS found no storage. Reseated, every
+    line was right, but for some minutes every sector read was refused as if the card had gone; then reads worked,
+    with nothing touched. Neither came back after the next power-on. The adapter had no standoffs then, so the likely
+    cause is the contact between its boards; that isn't proven. Runs with refused reads aren't counted above.
+  - The suite with 1.0.1 and the adapter screwed down: 92 of 92 (`suite-2mhz-fw101.jsonl`). At 1 MHz, the two cases
+    that need it passed (`suite-1mhz-part.jsonl`, whose two failures are from while no storage was found).
+- **Log:** [`logs/2026-12-29-bios-2.3/`](logs/2026-12-29-bios-2.3/)
+- **Conclusion:** BIOS 2.3 passes the whole suite on the ACE at 2 MHz with adapter firmware 1.0.1. The run before it, on 1.0.0, found that firmware answering reads for the wrong register at some code addresses ([#4](https://github.com/AC6502/AC6502-ACE/issues/4)); 1.0.1 read 0 bytes wrong at every address, at 1 and 2 MHz.
+
 ## 2026-12-29 · The BIOS's BASIC test suite on the ACE, at 2 MHz
 <!-- bench session: logs/2026-12-29-basic-suite/ -->
 
