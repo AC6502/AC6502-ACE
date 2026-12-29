@@ -33,7 +33,7 @@ The tools that write new entries are in AC6502-FORGE's `bench/`.
 ## 2026-12-29 · The last BIOS 2.3 image, and the BASIC suite on it
 
 - **Machine:** as in the entry below, with VGA not connected. First no machine: U8's AT28C256, in the TL866II+.
-- **Clock:** 2 MHz, measured: `PAUSE 1000` took 5 s by the RTC, and it takes 10 s at 1 MHz. Reported as 1 MHz; J1 not looked at yet.
+- **Clock:** 2 MHz, measured: `PAUSE 1000` took 5 s by the RTC, and it takes 10 s at 1 MHz. J1 was on 2 MHz (owner).
 - **ROM:** BIOS 2.3 before its release, with every fix, SHA-256 `b123322b…`, in U8 (moved to the programmer and back,
   2026-12-29). It replaced `9725a399…`, 2.3 without the fix for AC6502-BIOS #9.
 - **Program:** `minipro`: read twice first, then written, verified, and read back twice. Then AC6502-BIOS

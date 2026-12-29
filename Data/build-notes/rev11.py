@@ -64,7 +64,7 @@ def pages(G):
     p4 = f'''
 {h2(None, "First power-on")}
 {boxes("SW69, IO ENABLE: all eight switches on.", "J1 on pins 1 and 2, J2 and J4 on pins 1 and 2, JP1 and JP2 open, JP3 bridged (page 2).", "A center-positive 5 V supply. Switch on.")}
-<p>With the video card running AC6502-PICOVDP and BIOS 2.2.0, the screen shows the AC6502 logo, then <code>AC6502 BIOS v2.2</code>, <code>BASIC v2.0 30718 BYTES FREE</code> and the cards the BIOS found: <code>RAM RTC CF SER VIA SID VDP</code>. If <code>VDP</code> is missing, the card isn't running AC6502-PICOVDP.</p>
+<p>With the video card running AC6502-PICOVDP and BIOS 2.3.0, the screen shows the AC6502 logo, then <code>AC6502 BIOS v2.3</code>, <code>BASIC v2.0 30718 BYTES FREE</code> and the cards the BIOS found: <code>RAM RTC CF SER VIA SID VDP</code>. If <code>VDP</code> is missing, the card isn't running AC6502-PICOVDP.</p>
 <h3>Which cards did the BIOS find?</h3>
 <p>Type this at BASIC:</p>
 <pre>PRINT PEEK(781)</pre>

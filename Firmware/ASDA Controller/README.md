@@ -7,13 +7,13 @@ adapter's built-in flash drive when not.
 
 Version 1.0.1. `ASDA Controller.uf2`, in this folder, is the build to flash.
 
-**Use 1.0.1, not 1.0.0.** With 1.0.0 a read could be answered from the wrong register, depending on where the code doing the reading sat in memory, so files could read back wrong. BIOS 2.2.0 and 1.6 to 1.8 read a file's bytes from an address where it didn't happen; BIOS 1.5, 2.0.2 and 2.1.0, and programs that read the registers themselves, might not ([AC6502-ACE #4](https://github.com/AC6502/AC6502-ACE/issues/4)).
+**Use 1.0.1, not 1.0.0.** With 1.0.0 a read could be answered from the wrong register, depending on where the code doing the reading sat in memory, so files could read back wrong. BIOS 2.2.0 and later, and 1.6 and later 1.x, read a file's bytes from an address where it didn't happen; BIOS 1.5, 2.0.2 and 2.1.0, and programs that read the registers themselves, might not ([AC6502-ACE #4](https://github.com/AC6502/AC6502-ACE/issues/4)).
 
 > **Tested on an adapter.** On 2026-12-08 and 9 the first ACE SD Adapter ran on an ACE with the stock BIOS 2.2.0,
 > at 1 and 2 MHz: the BIOS found it at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an
 > SD card, every file reading back byte for byte, and [cffs](https://github.com/AC6502/AC6502-CFFS) read and wrote the
 > same card on a computer (AC6502-ACE [`Bench/LOG.md`](../../Bench/LOG.md)).
-> The controller's logic is also tested on the Mac, against the stock BIOS 1.8 and 2.2.0 in an emulator. On Pico 2 test
+> The controller's logic is also tested on the Mac, against the stock BIOS 1.9 and 2.3.0 in an emulator. On Pico 2 test
 > rigs its bus is timed, its SD card and flash drivers run on real media, and the stock BIOS runs against it, both
 > on real media and through its bus (`tests/bench/`, where the measured times are).
 
@@ -69,8 +69,9 @@ Use an SDHC card (4–32 GB). SDXC cards work too. Tested: a SanDisk 16 GB SDHC 
 sector of all 256 disks written and read back. SDSC cards (2 GB and smaller) are supported but untested on a real
 card. The SD card runs at 12.5 MHz.
 
-**At 2 MHz.** The BIOS waits about 0.85 s for a command to finish at 1 MHz, and half that, 0.43 s, at 2 MHz. Every
-medium fits inside the 1 MHz wait. At 2 MHz the slowest writes can take longer: the SD specification allows an SDXC
+**At 2 MHz.** BIOS 2.3 waits about 1.6 s for a command to finish at 1 MHz, and half that, 0.82 s, at 2 MHz. Every
+medium fits inside both. BIOS 1.x, and 2.x before 2.3, wait about 0.85 s at 1 MHz, which every medium also fits, and
+0.43 s at 2 MHz. There the slowest writes can take longer: the SD specification allows an SDXC
 card up to 0.5 s, and the flash chip's data sheet allows the built-in drive's erase and write together 0.45 s. The
 cards tested took at most 190 ms (the SDHC card) and 89 ms (the SDXC card), and the built-in drive's chip 50 ms.
 If a write does overrun the wait, the BIOS reports an error for a write that then finishes. A `?DEL ERROR` has still
@@ -187,7 +188,7 @@ The build stamps the version and a hash of the sources into the `.uf2`. After ch
 | `rp2350/` | The RP2350 side: the bus program, the SD card and flash drivers, start-up, and the header for each build's pins in `boards/` |
 | `tests/unit/` | The unit tests |
 | `tests/bench/` | The Pico 2 test rigs: the wiring, the measured times, and `rig.py`, which drives the rig builds' test consoles |
-| `tests/bios/` | The stock BIOS 1.8 and 2.2.0 running against the core in a 65C02 emulator, with `cffs` checking the disk format; see its README |
+| `tests/bios/` | The stock BIOS 1.9 and 2.3.0 running against the core in a 65C02 emulator, with `cffs` checking the disk format; see its README |
 | `cmake/` | The SDK's fetch, and the source hash the build stamps into the firmware |
 
 ## License
