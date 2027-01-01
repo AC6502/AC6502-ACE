@@ -72,7 +72,7 @@ and read back through the BIOS), all 0 wrong (2026-11-11).
 
 ## Not done
 
-No 1 MHz margin was measured: no supply, clock or heat sweep, and no overnight soak. The COB at 2 MHz wasn't run.
+No 1 MHz margin was measured: no supply, clock or heat sweep, and no overnight soak.
 
 ## The KIM at 2 MHz, later
 
@@ -92,6 +92,13 @@ same Alliance, the 2039, the four-board KIM read 0 and 0 on `romreads`, 0 on `bu
 other clocks. The ACE makes its 2 MHz from its
 own 16 MHz can, so its results stand. The sessions are in AC6502-KIM's
 [`Bench/LOG.md`](https://github.com/AC6502/AC6502-KIM/blob/main/Bench/LOG.md).
+
+## The COB at 2 MHz, later
+
+On 2027-01-01 the COB Rev 1.0 ran clean at 2 MHz with the Hitachi and the good can: `romreads` 0 in 2,048 passes, and
+`ramwrites` 0 wrong in 64 passes. Its five slots held the CPU, Memory, Serial, GPIO and Sound Cards, and its supply came
+through the Backplane Pro's diode, nominally about 4.6 V. The session is in AC6502-COB's
+[`Bench/LOG.md`](https://github.com/AC6502/AC6502-COB/blob/main/Bench/LOG.md).
 
 ## A side finding: the USB CF reader
 
