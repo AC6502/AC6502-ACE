@@ -54,4 +54,6 @@ and BankedDemo working with both keyboards and the stick, and every PS/2 byte re
 the stick holds waits for the stick: that's the design, and the BASIC docs say so.
 
 The COB's Keyboard Encoder Helper and the VCS's Input Board run the same firmware on their own ATmegas, with the same
-fixes. Neither has been tried on its own machine yet.
+fixes, and their pins are wired to the keyboards, the sticks and the VIA as the ACE's are. That firmware has run on the
+VCS with a stick, in Wizards Lab (2026-12-16). Neither machine has had the ACE's typing tests repeated on it, because
+they would test the same code and wiring again (owner, 2027-01-01).
