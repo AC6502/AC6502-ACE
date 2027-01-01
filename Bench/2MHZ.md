@@ -4,8 +4,8 @@ Can the machines run at 2 MHz, and if not, what gives way? The bench sessions of
 that of the ACE, with the KIM alongside. This file says what they found, and what later sessions changed about it. The
 sessions are in [LOG.md](LOG.md), and the KIM's in AC6502-KIM's `Bench/LOG.md`.
 
-**What still stands, from 2026-11-28:** every AC6502 is drawn, labeled and tested for a 1 MHz clock, and 2 MHz is an
-option at the builder's risk on the ACE alone. The RAM at U7 is what gives way: the parts lists now order the Hitachi
+**What still stands, from 2026-11-28:** every AC6502 is drawn, labeled and tested for a 1 MHz clock, and the ACE
+offers 2 MHz on a jumper. The RAM at U7 is what gives way: the parts lists now order the Hitachi
 HM62256LP-70 there, with a 74HC00 at U14 ([README.md](../README.md), *Clock*; [BOM.md](../BOM.md), *Known issues*).
 What the Alliance RAM does at 2 MHz, and why, is in [ALLIANCE-RAM.md](ALLIANCE-RAM.md): it was measured on a scope
 from 2026-11-23, and that record outranks this one, which rests on counts alone.
@@ -72,8 +72,23 @@ and read back through the BIOS), all 0 wrong (2026-11-11).
 
 ## Not done
 
-No 1 MHz margin was measured: no supply, clock or heat sweep, and no overnight soak. The KIM's 2 MHz work stopped at
-`romreads` and one `busmargin`, and the COB at 2 MHz wasn't run.
+No 1 MHz margin was measured: no supply, clock or heat sweep, and no overnight soak. The COB at 2 MHz wasn't run.
+
+## The KIM at 2 MHz, later
+
+Both KIMs run clean at 2 MHz with the Hitachi HM62256LP-70:
+
+| KIM | `ramwrites` | `kimctl compare --freq 2` | `romreads` |
+|---|---|---|---|
+| The KIM Board Rev 1.0 (2026-12-15) | 0 wrong in 64 passes | 0 differences | 0, 0 |
+| The four-board KIM (2027-01-01) | 0 wrong in 64 passes | 0 differences | 0, 0 (2026-12-15) |
+
+On 2026-12-15 the four-board KIM stopped in `ramwrites`, and two programs changed a byte of their own code. The cause was
+a bad 2 MHz oscillator can: on 2027-01-01, in the same setup, a good can of the same type ran clean and the bad one
+stopped `ramwrites` again. That bad can clocked every 2 MHz run of the KIM before 2026-12-27, the `romreads` of
+2026-11-10 above included, so the KIM's counts with the Alliance at 2 MHz are in doubt. The ACE makes its 2 MHz from its
+own 16 MHz can, so its results stand. The sessions are in AC6502-KIM's
+[`Bench/LOG.md`](https://github.com/AC6502/AC6502-KIM/blob/main/Bench/LOG.md).
 
 ## A side finding: the USB CF reader
 
