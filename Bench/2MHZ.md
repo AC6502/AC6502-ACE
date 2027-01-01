@@ -86,7 +86,10 @@ Both KIMs run clean at 2 MHz with the Hitachi HM62256LP-70:
 On 2026-12-15 the four-board KIM stopped in `ramwrites`, and two programs changed a byte of their own code. The cause was
 a bad 2 MHz oscillator can: on 2027-01-01, in the same setup, a good can of the same type ran clean and the bad one
 stopped `ramwrites` again. That bad can clocked every 2 MHz run of the KIM before 2026-12-27, the `romreads` of
-2026-11-10 above included, so the KIM's counts with the Alliance at 2 MHz are in doubt. The ACE makes its 2 MHz from its
+2026-11-10 above included, so the KIM's counts with the Alliance at 2 MHz are in doubt. With the good can and the
+same Alliance, the 2039, the four-board KIM read 0 and 0 on `romreads`, 0 on `busmargin` and 0 wrong on `ramwrites`
+(2027-01-01). That points at the can, without an A/B to show it, and doesn't clear the Alliance: it misread elsewhere with
+other clocks. The ACE makes its 2 MHz from its
 own 16 MHz can, so its results stand. The sessions are in AC6502-KIM's
 [`Bench/LOG.md`](https://github.com/AC6502/AC6502-KIM/blob/main/Bench/LOG.md).
 
